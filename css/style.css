@@ -1285,11 +1285,12 @@ section {
     align-items: center;
     gap: 20px;
     min-height: auto;
-    padding-bottom: 1.5rem;
+    padding-bottom: 0;
     margin-bottom: 0;
   }
 
   .hero-left {
+    order: 1;
     width: 100%;
     text-align: center;
     padding: 0.25rem 0 0;
@@ -1331,38 +1332,62 @@ section {
     max-width: 100%;
   }
 
+  /* Student last; white gap to info bar matches desktop */
   .hero-center {
-    order: 2;
+    order: 3;
     width: 100%;
     max-width: min(32rem, 100%);
-    margin-left: auto;
-    margin-right: auto;
+    margin: 0 auto;
+    margin-bottom: 0;
     padding: 0;
-    overflow-x: hidden;
+    overflow: hidden;
     transform: none;
     justify-content: center;
+    align-items: flex-end;
+    line-height: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-student-stack {
+    margin: 0;
+    padding: 0;
+    align-items: flex-end;
+    line-height: 0;
+    overflow: hidden;
   }
 
   .hero-student-img {
     transform: none;
-    object-position: center center;
+    object-position: bottom center;
     max-width: 100%;
     max-height: clamp(16rem, 52vw, 22rem) !important;
+    margin: 0 auto;
+    padding: 0;
+    display: block;
+    vertical-align: bottom;
   }
 
   .hero-right {
-    order: 3;
+    order: 2;
     max-width: 480px;
     width: 100%;
     justify-self: center;
     margin-left: 0;
     margin-right: 0;
     margin-top: -0.5rem;
-    margin-bottom: clamp(1.25rem, 4vw, 2rem);
+    margin-bottom: 0;
     align-self: start;
     z-index: 20;
     max-height: none;
     overflow: visible;
+  }
+
+  .hero-bottom-bars,
+  .hero-info-bar {
+    margin-top: 0 !important;
+    position: relative;
+    z-index: 4;
   }
 
   .hero-enquiry-card {
@@ -1640,7 +1665,7 @@ section {
 
   .hero-main {
     gap: 16px;
-    padding-bottom: 1rem;
+    padding-bottom: 0;
   }
 
   .hero-info-item {
@@ -3538,7 +3563,7 @@ section {
   }
 }
 
-/* know-more section */
+/* know-more section — order: heading → image → content → CTA */
 .know-more-section {
   background: linear-gradient(90deg, #f3e8ff 0%, #faf5ff 50%, #f8f4ff 100%);
   border-radius: 0;
@@ -3550,22 +3575,29 @@ section {
 }
 
 .know-more-inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 4.5vw, 64px);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: clamp(24px, 3.5vw, 40px);
+  text-align: center;
 }
 
 .know-more-content {
   min-width: 0;
+  width: 100%;
+  max-width: 42rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .know-more-title {
   font-size: clamp(2.35rem, 3.8vw, 3.2rem);
   font-weight: 800;
   line-height: 1.2;
-  margin: 0 0 1.35rem;
+  margin: 0;
   color: #2e1a8b;
+  width: 100%;
 }
 
 .know-more-lead {
@@ -3614,6 +3646,7 @@ section {
 .know-more-media {
   min-width: 0;
   width: 100%;
+  max-width: min(36rem, 100%);
 }
 
 .know-more-img {
@@ -3627,12 +3660,7 @@ section {
 
 @media screen and (max-width: 991px) {
   .know-more-inner {
-    grid-template-columns: 1fr;
     gap: 28px;
-  }
-
-  .know-more-media {
-    order: -1;
   }
 
   .know-more-text {
@@ -5076,7 +5104,7 @@ iframe {
 
   .hero-bottom-bars {
     grid-row: 2 !important;
-    margin-top: var(--hero-image-info-gap) !important;
+    margin-top: 0 !important;
     flex: none !important;
     flex-shrink: 0 !important;
     display: block !important;
@@ -5138,7 +5166,7 @@ iframe {
     margin-left: 0 !important;
     margin-right: 0 !important;
     position: relative !important;
-    z-index: 2 !important;
+    z-index: 5 !important;
   }
 
   .hero-section .hero-container {
@@ -5151,7 +5179,8 @@ iframe {
 
   .hero-main {
     gap: clamp(14px, 3vw, 24px);
-    padding-bottom: 1.25rem;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
     width: 100% !important;
     max-width: 100% !important;
   }
@@ -5165,11 +5194,33 @@ iframe {
   }
 
   .hero-center {
-    order: 2;
+    order: 3 !important;
     transform: none !important;
+    margin: 0 auto !important;
     margin-bottom: 0 !important;
+    padding: 0 !important;
     max-width: min(32rem, 100%) !important;
     width: 100% !important;
+    overflow: hidden !important;
+    align-items: flex-end !important;
+    line-height: 0 !important;
+    position: relative !important;
+    z-index: 1 !important;
+  }
+
+  .hero-bottom-bars {
+    margin-top: 0 !important;
+  }
+
+  .hero-info-bar {
+    margin-top: 0 !important;
+  }
+
+  .hero-student-stack {
+    margin: 0 !important;
+    padding: 0 !important;
+    align-items: flex-end !important;
+    line-height: 0 !important;
     overflow: hidden !important;
   }
 
@@ -5177,15 +5228,31 @@ iframe {
     max-height: clamp(14rem, 48vw, 20rem) !important;
     max-width: 100% !important;
     width: auto;
-    margin: 0 auto;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    object-position: bottom center !important;
+    display: block !important;
+    vertical-align: bottom;
   }
 
   .hero-right {
-    order: 3;
+    order: 2 !important;
     width: 100% !important;
     max-width: min(100%, 30rem) !important;
-    margin: 0 auto clamp(1.25rem, 4vw, 2rem) !important;
+    margin: 0 auto !important;
     padding: 0;
+  }
+
+  .hero-bottom-bars {
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 6 !important;
+  }
+
+  .hero-info-bar {
+    margin-top: 0 !important;
+    position: relative !important;
+    z-index: 6 !important;
   }
 
   .hero-enquiry-card {
@@ -6137,7 +6204,9 @@ iframe {
   }
 
   .know-more-inner {
-    grid-template-columns: 1fr !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
     gap: 24px !important;
   }
 
@@ -7171,3 +7240,68 @@ iframe {
   }
 }
 
+
+/* =========================================================
+   MBA — no white gap (image flush on info bar; bar above cutout)
+   ========================================================= */
+@media screen and (max-width: 991px) {
+  .hero-section {
+    overflow-x: clip !important;
+    overflow-y: visible !important;
+    --hero-image-info-gap: 0 !important;
+  }
+
+  .hero-main {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .hero-center,
+  .hero-student-stack {
+    margin-bottom: 0 !important;
+    overflow: hidden !important;
+    z-index: 1 !important;
+  }
+
+  .hero-student-img {
+    margin-bottom: 0 !important;
+    vertical-align: bottom !important;
+    max-height: clamp(14rem, 46vw, 19rem) !important;
+  }
+
+  .hero-bottom-bars {
+    position: relative !important;
+    z-index: 6 !important;
+    margin-top: 0 !important;
+    background: transparent !important;
+  }
+
+  .hero-info-bar {
+    position: relative !important;
+    z-index: 6 !important;
+    margin-top: 0 !important;
+    isolation: isolate !important;
+  }
+
+  .hero-info-inner,
+  .hero-info-item,
+  .hero-info-item strong {
+    position: relative !important;
+    z-index: 1 !important;
+  }
+}
+
+@media screen and (min-width: 992px) {
+  .hero-section {
+    --hero-image-info-gap: 0 !important;
+  }
+
+  .hero-bottom-bars {
+    margin-top: 0 !important;
+  }
+
+  .hero-info-bar {
+    margin-top: 0 !important;
+  }
+}

@@ -42,7 +42,7 @@
   <link rel="icon" href="Assets/favicon.ico" sizes="any">
     <link rel="shortcut icon" type="image/x-icon" href="https://jguonline.edu.in/public/frontend/assets/img/favicon.ico">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130k">
 
     <!-- Critical: hero layout; enquiry form scrolls inside card only -->
   <style>
@@ -58,7 +58,7 @@
     .hero-info-bar {
         background: linear-gradient(90deg, #1a237e 0%, #4527a0 32%, #7b1fa2 62%, #00acc1 100%) !important;
         position: relative !important;
-        z-index: 2 !important;
+        z-index: 6 !important;
         flex: none !important;
         flex-shrink: 0 !important;
         display: block !important;
@@ -70,7 +70,7 @@
 
       .hero-bottom-bars {
         position: relative !important;
-        z-index: 2 !important;
+        z-index: 6 !important;
       }
 
       .hero-section .hero-container {
@@ -228,6 +228,38 @@
           max-height: min(360px, 54vh) !important;
           overflow-y: auto !important;
         }
+
+        /* No white gap — cutout flush on info bar, bar above image */
+        .hero-section {
+          --hero-image-info-gap: 0;
+        }
+
+        .hero-section .hero-main {
+          overflow: hidden !important;
+          padding-bottom: 0 !important;
+          margin-bottom: 0 !important;
+        }
+
+        .hero-section .hero-center,
+        .hero-section .hero-student-stack {
+          margin-bottom: 0 !important;
+          overflow: hidden !important;
+          z-index: 1 !important;
+        }
+
+        .hero-section .hero-student-img {
+          max-height: clamp(14rem, 46vw, 19rem) !important;
+        }
+
+        .hero-section .hero-bottom-bars {
+          z-index: 6 !important;
+          margin-top: 0 !important;
+        }
+
+        .hero-section .hero-info-bar {
+          z-index: 6 !important;
+          margin-top: 0 !important;
+        }
       }
 
       @media screen and (min-width: 992px) {
@@ -346,9 +378,14 @@
           font-size: clamp(1rem, 2.35vh, 1.4rem) !important;
         }
 
-        .hero-info-bar {
+        .hero-bottom-bars {
           grid-row: 2 !important;
-          margin-top: var(--hero-image-info-gap) !important;
+          margin-top: 0 !important;
+        }
+
+        .hero-info-bar {
+          grid-row: auto !important;
+          margin-top: 0 !important;
           flex: none !important;
           flex-shrink: 0 !important;
           display: block !important;
@@ -852,11 +889,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <section class="know-more-section section-global">
   <div class="container know-more-container">
     <div class="know-more-inner">
+      <h3 class="know-more-title">Need to know more?</h3>
       <div class="know-more-media">
         <img src="Assets/need to know more/img brochure (2).png" alt="MBA in Business Analytics — programme brochure preview" class="know-more-img">
       </div>
       <div class="know-more-content">
-        <h3 class="know-more-title">Need to know more?</h3>
         <p class="know-more-lead">Explore the complete programme details.</p>
         <p class="know-more-text">Explore the <strong>MBA in Business Analytics</strong> in detail by downloading the full course brochure. Get comprehensive insights on curriculum, faculty, learning outcomes, and career pathways.</p>
         <a href="#enquire" class="btn know-more-cta font-weight-bold npfWidgetButton npfWidget-b5d5c72ac57446a628c59b0daa12b068">DOWNLOAD BROCHURE →</a>
@@ -1300,7 +1337,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261130k"></script>
 
 <script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script>
 
