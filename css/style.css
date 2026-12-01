@@ -6422,6 +6422,7 @@ iframe {
   .career-pathways-title {
     font-size: clamp(1.6rem, 6vw, 2rem) !important;
     text-align: center !important;
+    white-space: nowrap !important;
   }
 
   /* FAQ */
@@ -7163,10 +7164,11 @@ iframe {
 
 .career-pathways-title {
   min-width: 0 !important;
-  max-width: 100% !important;
-  overflow-wrap: anywhere !important;
-  word-break: break-word !important;
-  hyphens: auto;
+  max-width: none !important;
+  white-space: nowrap;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+  hyphens: manual;
 }
 
 .career-pathways-cards,
@@ -7220,7 +7222,8 @@ iframe {
 .career-pathways-layout:has(.career-pathway-card:nth-child(7)) .career-pathways-title,
 .career-pathways-inner--stacked .career-pathways-title,
 .career-pathways-layout--stacked .career-pathways-title {
-  max-width: 18ch !important;
+  max-width: none !important;
+  white-space: nowrap;
   line-height: 1.12 !important;
 }
 
