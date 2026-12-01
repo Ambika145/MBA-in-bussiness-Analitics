@@ -3563,7 +3563,7 @@ section {
   }
 }
 
-/* know-more section — order: heading → image → content → CTA */
+/* know-more section — desktop: image left, text right */
 .know-more-section {
   background: linear-gradient(90deg, #f3e8ff 0%, #faf5ff 50%, #f8f4ff 100%);
   border-radius: 0;
@@ -3575,19 +3575,9 @@ section {
 }
 
 .know-more-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: clamp(24px, 3.5vw, 40px);
-  text-align: center;
-}
-
-.know-more-content {
-  min-width: 0;
-  width: 100%;
-  max-width: 42rem;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(28px, 4vw, 56px);
   align-items: center;
 }
 
@@ -3595,9 +3585,23 @@ section {
   font-size: clamp(2.35rem, 3.8vw, 3.2rem);
   font-weight: 800;
   line-height: 1.2;
-  margin: 0;
+  margin: 0 0 1rem;
   color: #2e1a8b;
+  text-align: left;
+}
+
+.know-more-media {
+  min-width: 0;
   width: 100%;
+}
+
+.know-more-content {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .know-more-lead {
@@ -3643,12 +3647,6 @@ section {
   filter: brightness(1.03);
 }
 
-.know-more-media {
-  min-width: 0;
-  width: 100%;
-  max-width: min(36rem, 100%);
-}
-
 .know-more-img {
   width: 100%;
   height: auto;
@@ -3660,7 +3658,14 @@ section {
 
 @media screen and (max-width: 991px) {
   .know-more-inner {
-    gap: 28px;
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .know-more-title,
+  .know-more-content {
+    text-align: center;
+    align-items: center;
   }
 
   .know-more-text {
@@ -6204,14 +6209,19 @@ iframe {
   }
 
   .know-more-inner {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    gap: 24px !important;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
   }
 
   .know-more-title {
     font-size: clamp(1.6rem, 6vw, 2rem) !important;
+    text-align: center !important;
+  }
+
+  .know-more-content {
+    align-items: center !important;
+    text-align: center !important;
   }
 
   .know-more-cta {
