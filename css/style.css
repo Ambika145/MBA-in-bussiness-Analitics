@@ -4072,18 +4072,28 @@ section {
   box-sizing: border-box;
 }
 
-.rec-card-small {
-  height: 270px;
-  max-width: none;
-}
-
+.rec-card-small,
 .rec-card-main {
-  flex: 1.45 1 0;
-  height: 390px;
+  height: 300px;
   max-width: none;
+  flex: 1 1 0;
   padding: 12px 10px;
   border: 2px solid #fff;
-  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.22);
+  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, z-index 0s;
+  transform: scale(1);
+  transform-origin: center center;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recognition-grid .rec-card:hover,
+  .recognition-grid .rec-card:focus-within,
+  .recognition-grid .rec-card.is-active {
+    transform: scale(1.14);
+    z-index: 6;
+    box-shadow: 0 18px 40px rgba(26, 35, 126, 0.34);
+  }
 }
 
 .rec-card img {
@@ -4152,17 +4162,12 @@ section {
     scroll-snap-align: center;
   }
 
-  .rec-card-small {
-    width: 210px;
-    max-width: 210px;
-    height: 250px;
-  }
-
+  .rec-card-small,
   .rec-card-main {
     flex: 0 0 auto;
-    width: 300px;
-    max-width: 300px;
-    height: 370px;
+    width: 240px;
+    max-width: 240px;
+    height: 300px;
   }
 
   .recognition-dots {
@@ -7057,29 +7062,25 @@ iframe {
   z-index: 2 !important;
   scroll-snap-align: center;
 }
-.rec-card-small {
-  height: 270px !important;
-  max-width: none !important;
-}
+.rec-card-small,
 .rec-card-main {
-  flex: 1.45 1 0 !important;
-  height: 390px !important;
+  height: 300px !important;
   max-width: none !important;
+  flex: 1 1 0 !important;
   padding: 12px 10px !important;
-  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.22) !important;
+  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.18) !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+  transform: scale(1) !important;
+  transform-origin: center center !important;
 }
 .recognition-grid--many .rec-card,
 .recognition-grid--many .rec-card-small,
 .recognition-grid--many .rec-card-main {
   flex: 0 0 auto !important;
-  width: min(220px, 72vw) !important;
-  min-width: min(220px, 72vw) !important;
-  height: 270px !important;
-}
-.recognition-grid--many .rec-card-main {
-  width: min(280px, 78vw) !important;
-  min-width: min(280px, 78vw) !important;
-  height: 340px !important;
+  width: 240px !important;
+  min-width: 240px !important;
+  max-width: 240px !important;
+  height: 300px !important;
 }
 .rec-card img {
   display: block !important;
@@ -7107,6 +7108,9 @@ iframe {
   .recognition-grid--many {
     justify-content: flex-start !important;
     overflow-x: auto !important;
+    gap: 0 !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-inline: 0 !important;
   }
   .rec-card,
   .rec-card-small,
@@ -7114,10 +7118,14 @@ iframe {
   .recognition-grid--many .rec-card,
   .recognition-grid--many .rec-card-small,
   .recognition-grid--many .rec-card-main {
-    flex: 0 0 auto !important;
-    width: min(220px, 78vw) !important;
-    min-width: min(220px, 78vw) !important;
-    height: 240px !important;
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: min(72vw, 320px) !important;
+    transform: none !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
   }
   .recognition-dots { display: flex; }
 }
@@ -7316,5 +7324,97 @@ iframe {
 
   .hero-info-bar {
     margin-top: 0 !important;
+  }
+}
+/* =========================================================
+   Recognitions final: equal cards, hover enlarge, mobile 1-card
+   ========================================================= */
+.recognition-section {
+  overflow-x: clip !important;
+  overflow-y: visible !important;
+}
+
+.recognition-grid,
+.recognition-grid--many {
+  align-items: center !important;
+  padding-top: 28px !important;
+  padding-bottom: 28px !important;
+}
+
+.recognition-grid .rec-card,
+.recognition-grid .rec-card-small,
+.recognition-grid .rec-card-main {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 300px !important;
+  max-width: none !important;
+  transition: transform 0.28s ease, box-shadow 0.28s ease !important;
+  transform: scale(1) !important;
+  transform-origin: center center !important;
+  cursor: pointer !important;
+  z-index: 2 !important;
+}
+
+.recognition-grid--many .rec-card,
+.recognition-grid--many .rec-card-small,
+.recognition-grid--many .rec-card-main {
+  flex: 0 0 auto !important;
+  width: 240px !important;
+  min-width: 240px !important;
+  max-width: 240px !important;
+  height: 300px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .recognition-grid .rec-card:hover,
+  .recognition-grid .rec-card:focus-within,
+  .recognition-grid .rec-card.is-active,
+  .recognition-grid--many .rec-card:hover,
+  .recognition-grid--many .rec-card:focus-within,
+  .recognition-grid--many .rec-card.is-active {
+    transform: scale(1.14) !important;
+    z-index: 8 !important;
+    box-shadow: 0 18px 40px rgba(26, 35, 126, 0.34) !important;
+  }
+
+  .recognition-grid:has(.rec-card:hover) .rec-card:not(:hover),
+  .recognition-grid:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover),
+  .recognition-grid--many:has(.rec-card:hover) .rec-card:not(:hover),
+  .recognition-grid--many:has(.rec-card.is-active) .rec-card:not(.is-active):not(:hover) {
+    transform: scale(0.94) !important;
+    opacity: 0.92 !important;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .recognition-section {
+    overflow-x: clip !important;
+    overflow-y: hidden !important;
+  }
+
+  .recognition-grid,
+  .recognition-grid--many {
+    gap: 0 !important;
+    padding-top: 8px !important;
+    padding-bottom: 8px !important;
+    scroll-snap-type: x mandatory !important;
+    scroll-padding-inline: 0 !important;
+  }
+
+  .recognition-grid .rec-card,
+  .recognition-grid .rec-card-small,
+  .recognition-grid .rec-card-main,
+  .recognition-grid--many .rec-card,
+  .recognition-grid--many .rec-card-small,
+  .recognition-grid--many .rec-card-main {
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    height: min(72vw, 320px) !important;
+    transform: none !important;
+    opacity: 1 !important;
+    scroll-snap-align: start !important;
+    scroll-snap-stop: always !important;
   }
 }

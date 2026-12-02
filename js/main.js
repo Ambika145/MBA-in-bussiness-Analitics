@@ -143,6 +143,13 @@
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
     var scrollTimer = null;
+    var hoverLocked = false;
+
+    function setActiveCard(index) {
+      cards.forEach(function (card, i) {
+        card.classList.toggle('is-active', i === index);
+      });
+    }
 
     function updateDots(index) {
       var dots = dotsContainer.querySelectorAll('.recognition-dot');
@@ -175,13 +182,31 @@
     }
 
     dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
+    cards.forEach(function (card, i) {
       var dot = document.createElement('button');
       dot.type = 'button';
       dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
       dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
       dot.addEventListener('click', function () { scrollToCard(i); });
       dotsContainer.appendChild(dot);
+
+      card.setAttribute('tabindex', '0');
+      card.addEventListener('mouseenter', function () {
+        hoverLocked = true;
+        setActiveCard(i);
+      });
+      card.addEventListener('mouseleave', function () {
+        hoverLocked = false;
+        cards.forEach(function (c) { c.classList.remove('is-active'); });
+      });
+      card.addEventListener('focusin', function () {
+        hoverLocked = true;
+        setActiveCard(i);
+      });
+      card.addEventListener('focusout', function () {
+        hoverLocked = false;
+        cards.forEach(function (c) { c.classList.remove('is-active'); });
+      });
     });
 
     grid.addEventListener('scroll', function () {
