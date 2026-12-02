@@ -14,28 +14,31 @@
 
     var currentIndex = 0;
 
-    function isMobileFeatures() {
-      return window.matchMedia('(max-width: 767px)').matches;
+    function getCards() {
+      return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
     }
 
-    function getItems() {
-      if (isMobileFeatures()) {
-        return Array.prototype.slice.call(viewport.querySelectorAll('.feature-card'));
-      }
-      return Array.prototype.slice.call(viewport.querySelectorAll('.features-slide'));
+    function visibleCount() {
+      if (window.matchMedia('(max-width: 767px)').matches) return 1;
+      if (window.matchMedia('(max-width: 1199px)').matches) return 2;
+      return 3;
+    }
+
+    function maxIndex() {
+      var cards = getCards();
+      return Math.max(0, cards.length - visibleCount());
     }
 
     function updateArrows() {
-      var items = getItems();
       prevBtn.disabled = currentIndex <= 0;
-      nextBtn.disabled = currentIndex >= items.length - 1;
+      nextBtn.disabled = currentIndex >= maxIndex();
     }
 
-    function goToSlide(index) {
-      var items = getItems();
-      if (!items.length) return;
-      currentIndex = Math.max(0, Math.min(index, items.length - 1));
-      var target = items[currentIndex];
+    function goToCard(index) {
+      var cards = getCards();
+      if (!cards.length) return;
+      currentIndex = Math.max(0, Math.min(index, maxIndex()));
+      var target = cards[currentIndex];
       if (target) {
         viewport.scrollTo({ left: target.offsetLeft, behavior: 'smooth' });
       }
@@ -43,30 +46,30 @@
     }
 
     function syncIndexFromScroll() {
-      var items = getItems();
-      if (!items.length) return;
+      var cards = getCards();
+      if (!cards.length) return;
       var scrollLeft = viewport.scrollLeft;
       var closestIndex = 0;
       var smallestDiff = Infinity;
-      items.forEach(function (item, index) {
-        var diff = Math.abs(item.offsetLeft - scrollLeft);
+      cards.forEach(function (card, index) {
+        var diff = Math.abs(card.offsetLeft - scrollLeft);
         if (diff < smallestDiff) {
           smallestDiff = diff;
           closestIndex = index;
         }
       });
-      currentIndex = closestIndex;
+      currentIndex = Math.max(0, Math.min(closestIndex, maxIndex()));
       updateArrows();
     }
 
-    prevBtn.addEventListener('click', function () { goToSlide(currentIndex - 1); });
-    nextBtn.addEventListener('click', function () { goToSlide(currentIndex + 1); });
+    prevBtn.addEventListener('click', function () { goToCard(currentIndex - 1); });
+    nextBtn.addEventListener('click', function () { goToCard(currentIndex + 1); });
     viewport.addEventListener('scroll', syncIndexFromScroll, { passive: true });
     window.addEventListener('resize', function () {
-      currentIndex = 0;
-      goToSlide(0);
+      currentIndex = Math.min(currentIndex, maxIndex());
+      goToCard(currentIndex);
     });
-    goToSlide(0);
+    goToCard(0);
   }
 
   function initFacultySlider() {
