@@ -3785,8 +3785,9 @@ section {
   object-position: center center;
   border-radius: 0;
   image-rendering: auto;
-  /* PNG assets have black square canvas — blend it away on light bg */
-  mix-blend-mode: lighten;
+  mix-blend-mode: normal;
+  opacity: 1;
+  visibility: visible;
 }
 
 .faculty-name {
@@ -7437,29 +7438,58 @@ iframe {
 }
 
 .faculty-section {
+  position: relative !important;
+  z-index: 2 !important;
   overflow: visible !important;
-  padding-bottom: 72px !important;
+  padding: 56px 0 72px !important;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(0, 188, 212, 0.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 68%, rgba(0, 188, 212, 0.08) 0 1px, transparent 1.5px),
+    linear-gradient(90deg, rgba(208, 225, 249, 0.35) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(208, 225, 249, 0.28) 1px, transparent 1px),
+    #ffffff !important;
+  background-size: 28px 28px, 34px 34px, 56px 56px, 56px 56px, auto !important;
 }
 
 .faculty-slider-wrap {
   overflow: visible !important;
+  background: transparent !important;
 }
 
 .faculty-track {
   overflow-x: auto !important;
   overflow-y: visible !important;
-  padding-bottom: 32px !important;
+  padding-bottom: 24px !important;
   align-items: flex-start !important;
+  background: transparent !important;
 }
 
 .faculty-member {
   overflow: visible !important;
   min-height: auto !important;
   height: auto !important;
+  background: transparent !important;
+}
+
+.faculty-photo-frame {
+  display: block !important;
+  width: min(220px, 100%) !important;
+  max-width: 220px !important;
+  margin: 0 auto 14px !important;
+  background: transparent !important;
+  line-height: 0 !important;
 }
 
 .faculty-photo {
-  mix-blend-mode: lighten !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 220px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  object-fit: contain !important;
 }
 
 .faculty-name,
@@ -7470,7 +7500,7 @@ iframe {
   visibility: visible !important;
   display: block !important;
   -webkit-text-fill-color: initial !important;
-  background: none !important;
+  background: transparent !important;
   -webkit-background-clip: border-box !important;
   background-clip: border-box !important;
 }
@@ -7482,4 +7512,10 @@ iframe {
 
 .faculty-role {
   color: #555 !important;
+}
+
+/* Keep recognition from visually bleeding into faculty */
+.recognition-section {
+  margin-top: 0 !important;
+  background-color: #e8f4f8 !important;
 }
