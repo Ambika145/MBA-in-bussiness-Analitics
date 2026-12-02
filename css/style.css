@@ -1858,15 +1858,16 @@ section {
 }
 
 .features-slide--pair {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 16px;
 }
 
-.features-slide--pair .feature-card:nth-child(1) {
-  grid-column: 1;
-}
-
-.features-slide--pair .feature-card:nth-child(2) {
-  grid-column: 2;
+.features-slide--pair .feature-card {
+  flex: 0 1 calc((100% - 32px) / 3);
+  width: calc((100% - 32px) / 3);
+  max-width: calc((100% - 32px) / 3);
 }
 
 .features-section .card-img {
@@ -1951,9 +1952,10 @@ section {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .features-slide--pair .feature-card:nth-child(1),
-  .features-slide--pair .feature-card:nth-child(2) {
-    grid-column: auto;
+  .features-slide--pair .feature-card {
+    flex: 0 1 calc((100% - 16px) / 2);
+    width: calc((100% - 16px) / 2);
+    max-width: calc((100% - 16px) / 2);
   }
 
   .features-section .feature-card {
@@ -3756,6 +3758,7 @@ section {
 .faculty-slider-wrap {
   position: relative;
   padding: 0 56px;
+  overflow: visible;
 }
 
 .faculty-track {
@@ -3764,12 +3767,12 @@ section {
   justify-content: flex-start;
   gap: clamp(16px, 2vw, 24px);
   overflow-x: auto;
-  overflow-y: hidden;
+  overflow-y: visible;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 8px 0 12px;
+  padding: 8px 0 28px;
 }
 
 .faculty-track::-webkit-scrollbar {
@@ -3786,9 +3789,9 @@ section {
 }
 
 .faculty-photo-frame {
-  width: min(260px, 100%);
-  max-width: 260px;
-  margin: 0 auto 16px;
+  width: min(220px, 100%);
+  max-width: 220px;
+  margin: 0 auto 14px;
   overflow: visible;
   background: transparent;
   border-radius: 0;
@@ -3801,12 +3804,14 @@ section {
 .faculty-photo {
   width: 100%;
   height: auto;
-  max-width: 260px;
+  max-width: 220px;
   display: block;
   object-fit: contain;
   object-position: center center;
   border-radius: 0;
   image-rendering: auto;
+  /* PNG assets have black square canvas — blend it away on light bg */
+  mix-blend-mode: lighten;
 }
 
 .faculty-name {
@@ -3814,17 +3819,27 @@ section {
   font-weight: 800;
   line-height: 1.3;
   margin: 0 0 6px;
-  color: #1a237e;
+  color: #1a237e !important;
   min-height: 2.6em;
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
 }
 
 .faculty-role {
   font-size: clamp(0.78rem, 0.88vw, 0.88rem);
   font-weight: 400;
-  color: #666;
+  color: #555 !important;
   line-height: 1.45;
   margin: 0 auto;
   max-width: 95%;
+  position: relative;
+  z-index: 2;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
 }
 
 .faculty-arrow {
@@ -4983,7 +4998,8 @@ iframe {
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
-    overflow: hidden !important;
+    overflow-x: hidden !important;
+    overflow-y: visible !important;
   }
 
   .features-slider-viewport,
@@ -7417,4 +7433,85 @@ iframe {
     scroll-snap-align: start !important;
     scroll-snap-stop: always !important;
   }
+}
+
+/* =========================================================
+   MBA fix: features pair slides + faculty names always visible
+   ========================================================= */
+@media screen and (min-width: 768px) {
+  .features-slide--pair {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: stretch !important;
+    gap: 16px !important;
+    grid-template-columns: none !important;
+  }
+
+  .features-slide--pair .feature-card {
+    flex: 0 1 calc((100% - 32px) / 3) !important;
+    width: calc((100% - 32px) / 3) !important;
+    max-width: calc((100% - 32px) / 3) !important;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1199px) {
+  .features-slide--pair .feature-card {
+    flex: 0 1 calc((100% - 16px) / 2) !important;
+    width: calc((100% - 16px) / 2) !important;
+    max-width: calc((100% - 16px) / 2) !important;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .features-slide--pair {
+    display: contents !important;
+  }
+}
+
+.faculty-section {
+  overflow: visible !important;
+  padding-bottom: 72px !important;
+}
+
+.faculty-slider-wrap {
+  overflow: visible !important;
+}
+
+.faculty-track {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  padding-bottom: 32px !important;
+  align-items: flex-start !important;
+}
+
+.faculty-member {
+  overflow: visible !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+.faculty-photo {
+  mix-blend-mode: lighten !important;
+}
+
+.faculty-name,
+.faculty-role {
+  position: relative !important;
+  z-index: 5 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  -webkit-text-fill-color: initial !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+}
+
+.faculty-name {
+  color: #1a237e !important;
+  margin-top: 0.25rem !important;
+}
+
+.faculty-role {
+  color: #555 !important;
 }
